@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusHub | Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">🎓</span>
+                <h2>CampusHub</h2>
+            </div>
+
+            <button class="sidebar-toggle" id="sidebar-toggle"
+                type="button" aria-label="Collapse sidebar"
+                aria-expanded="true">
+                ☰
+            </button>
+
+            <nav class="sidebar-nav">
+                <a href="#home" class="nav-item active" title="Dashboard">
+                    🏠 <span>Dashboard</span>
+                </a>
+
+                <a href="#profile" class="nav-item" title="My Profile">
+                    👤 <span>My Profile</span>
+                </a>
+
+                <a href="#subjects" class="nav-item" title="My Subjects">
+                    📚 <span>My Subjects</span>
+                </a>
+
+                <a href="#timetable" class="nav-item" title="Timetable">
+                    📅 <span>Timetable</span>
+                </a>
+
+                <a href="#attendance" class="nav-item" title="Attendance">
+                    📊 <span>Attendance</span>
+                </a>
+
+                <a href="#tasks" class="nav-item" title="My Tasks">
+                    📝 <span>My Tasks</span>
+                </a>
+
+                <a href="#notes" class="nav-item" title="Quick Notes">
+                    📒 <span>Quick Notes</span>
+                </a>
+
+                <a href="#progress" class="nav-item" title="Study Progress">
+                    📈 <span>Study Progress</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <small>CampusHub © 2026</small>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="top-header">
+                <div>
+                    <h2>My Dashboard</h2>
+                </div>
+
+                <a href="#profile" class="profile-shortcut">
+                    <span>👤</span>
+                    <span>My Profile</span>
+                </a>
+            </header>
+
+            <!-- Dashboard -->
+            <section id="home">
+
+                <div class="welcome">
+                    <div>
+                        <h1>Welcome Back, Student! 👋</h1>
+                    </div>
+
+                    <div class="welcome-emoji">✨</div>
+                </div>
+
+                <!-- Overview Cards -->
+                <div class="overview">
+
+                    <div class="card"
+                        onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">
+                        <div class="card-icon">📚</div>
+                        <h2 id="total-subjects">3</h2>
+                        <p>Total Subjects</p>
+                    </div>
+
+                    <div class="card"
+                        onclick="document.getElementById('tasks').scrollIntoView({behavior:'smooth'})">
+                        <div class="card-icon">📝</div>
+                        <h2 id="pending-task-count">0</h2>
+                        <p>Pending Tasks</p>
+                    </div>
+
+                    <div class="card"
+                        onclick="document.getElementById('timetable').scrollIntoView({behavior:'smooth'})">
+                        <div class="card-icon">📅</div>
+                        <h2 id="today-lecture-count">0</h2>
+                        <p>Today's Lectures</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Student Profile -->
+            <section id="profile" class="content-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Profile</h2>
+                    </div>
+                </div>
+
+                <div class="section-panel">
+
+                    <div class="add-form">
+
+                        <input type="text" id="student-name"
+                            placeholder="Enter your full name">
+
+                        <input type="text" id="college-name"
+                            placeholder="Enter your college name">
+
+                        <input type="text" id="student-department"
+                            placeholder="Enter your department">
+
+                        <select id="academic-year">
+                            <option value="">Select Academic Year</option>
+                            <option value="First Year">First Year</option>
+                            <option value="Second Year">Second Year</option>
+                            <option value="Third Year">Third Year</option>
+                            <option value="Final Year">Final Year</option>
+                        </select>
+
+                        <button onclick="saveProfile()">Save Profile</button>
+
+                    </div>
+
+                    <p id="profile-message" class="form-message"></p>
+
+                </div>
+
+            </section>
+
+            <!-- Subjects -->
+            <section id="subjects" class="content-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Subjects</h2>
+                    </div>
+                </div>
+
+                <div class="section-panel">
+
+                    <div class="search-box">
+                        <span></span>
+                        <input type="text" id="subject-search"
+                            placeholder="Search your subjects...">
+                    </div>
+
+                    <div class="add-form">
+
+                        <input type="text" id="subject-name"
+                            placeholder="Enter subject name">
+
+                        <input type="text" id="subject-description"
+                            placeholder="Enter subject description">
+
+                        <button onclick="addSubject()">+ Add Subject</button>
+
+                    </div>
+
+                    <div class="subject-container" id="subject-container">
+
+                        <div class="subject-card">
+                            <h3>Computer Networks</h3>
+                            <p>Module 1 – Introduction</p>
+                        </div>
+
+                        <div class="subject-card">
+                            <h3>Embedded Systems</h3>
+                            <p>Module 2 – Microcontrollers</p>
+                        </div>
+
+                        <div class="subject-card">
+                            <h3>Digital Communication</h3>
+                            <p>Module 3 – Modulation</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Timetable -->
+            <section id="timetable" class="content-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Weekly Timetable</h2>
+                    </div>
+                </div>
+
+                <div class="section-panel">
+
+                    <div class="add-form">
+
+                        <input type="text" id="lecture-subject"
+                            placeholder="Enter subject or lecture name">
+
+                        <select id="lecture-day">
+                            <option value="">Select Day</option>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                        </select>
+
+                        <input type="time" id="lecture-start">
+                        <input type="time" id="lecture-end">
+
+                        <select id="lecture-type">
+                            <option value="Lecture">Lecture</option>
+                            <option value="Practical">Practical</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <button onclick="addTimetableEntry()">
+                            + Add to Timetable
+                        </button>
+
+                    </div>
+
+                    <div class="day-selector">
+                        <label for="view-timetable-day">
+                            View schedule for:
+                        </label>
+
+                        <select id="view-timetable-day"
+                            onchange="displayTimetable()">
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                        </select>
+                    </div>
+
+                    <div id="timetable-list"></div>
+
+                </div>
+
+            </section>
+
+            <!-- Attendance -->
+            <section id="attendance" class="content-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">KEEP TRACK OF YOUR CLASSES</p>
+                        <h2>Attendance Tracker</h2>
+                    </div>
+                </div>
+
+                <div class="section-panel">
+
+                    <div class="attendance-overview">
+                        <h3>Overall Attendance</h3>
+                        <h1 id="overall-attendance">0%</h1>
+                        <p>Your attendance across all subjects</p>
+                    </div>
+
+                    <div class="attendance-target">
+                        <label for="attendance-target">
+                            Required Attendance (%)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="attendance-target"
+                            value="75"
+                            min="1"
+                            max="100"
+                        >
+                    </div>
+
+                    <h3>Add Subject Attendance</h3>
+
+                    <div class="add-form">
+
+                        <input
+                            type="text"
+                            id="attendance-subject"
+                            placeholder="Subject name"
+                        >
+
+                        <input
+                            type="number"
+                            id="attendance-attended"
+                            placeholder="Classes attended"
+                            min="0"
+                        >
+
+                        <input
+                            type="number"
+                            id="attendance-total"
+                            placeholder="Total classes"
+                            min="1"
+                        >
+
+                        <button type="button" onclick="addAttendance()">
+                            + Add Attendance
+                        </button>
+
+                    </div>
+
+                    <div id="attendance-list"></div>
+
+                </div>
+
+            </section>
+
+            <!-- Tasks -->
+            <section id="tasks" class="content-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Tasks</h2>
+                    </div>
+                </div>
+
+                <div class="section-panel">
+
+                    <div class="add-form">
+
+                        <input type="text" id="task-name"
+                            placeholder="Enter your task">
+
+                        <button onclick="addTask()">+ Add Task</button>
+
+                    </div>
+
+                    <div id="task-list"></div>
+
+                </div>
+
+            </section>
+
+            <!-- Quick Notes -->
+            <section id="notes" class="content-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">YOUR PERSONAL SPACE</p>
+                        <h2>Quick Notes</h2>
+                    </div>
+                </div>
+
+                <div class="section-panel">
+
+                    <div class="notes-form">
+
+                        <input
+                            type="text"
+                            id="note-title"
+                            placeholder="Note title"
+                        >
+
+                        <textarea
+                            id="note-content"
+                            placeholder="Write your notes here..."
+                            rows="5"
+                        ></textarea>
+
+                        <button type="button" onclick="addNote()">
+                            + Add Note
+                        </button>
+
+                    </div>
+
+                    <div id="notes-container"></div>
+
+                </div>
+
+            </section>
+
+            <!-- Study Progress -->
+            <section id="progress" class="content-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">YOUR ACADEMIC OVERVIEW</p>
+                        <h2>Study Progress</h2>
+                    </div>
+                </div>
+
+                <div class="section-panel">
+
+                    <div class="progress-summary">
+
+                        <div class="progress-box">
+                            <p>Overall Attendance</p>
+                            <h2 id="progress-attendance">0%</h2>
+                        </div>
+
+                        <div class="progress-box">
+                            <p>Total Subjects</p>
+                            <h2 id="progress-subjects">0</h2>
+                        </div>
+
+                        <div class="progress-box">
+                            <p>Completed Tasks</p>
+                            <h2 id="progress-completed-tasks">0</h2>
+                        </div>
+
+                        <div class="progress-box">
+                            <p>Pending Tasks</p>
+                            <h2 id="progress-pending-tasks">0</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="progress-details">
+                        <h3>Subject-wise Attendance</h3>
+                        <div id="progress-subject-list"></div>
+                    </div>
+
+                    <div class="progress-details">
+                        <h3>Task Completion</h3>
+                        <div id="progress-task-summary"></div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer>
+                <p>© 2026 CampusHub</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
